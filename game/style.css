@@ -1,0 +1,67 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b1626;font-family:Georgia,'Times New Roman',serif;color:#fff8e7}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#game:active{cursor:grabbing}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(4,10,24,.42) 100%)}
+#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.panel{background:linear-gradient(160deg,rgba(24,32,52,.82),rgba(43,32,24,.78));border:1px solid rgba(255,205,120,.55);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(5px)}
+#titleCard{position:fixed;left:18px;top:16px;padding:10px 16px 9px;pointer-events:none}
+#titleCard h1{margin:0;font-size:27px;letter-spacing:.14em;color:#ffe2a1;text-shadow:0 2px 10px #000}
+#titleCard p{margin:2px 0 0;font-size:12.5px;letter-spacing:.08em;color:#ffe9c4;opacity:.92}
+#compass{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:430px;max-width:44vw;height:34px;overflow:hidden;padding:0}
+#compassStrip{position:absolute;top:5px;white-space:nowrap;font-size:15px;letter-spacing:.35em;color:#ffe9c4}
+#compassNeedle{position:absolute;left:50%;top:0;width:2px;height:34px;background:#ffb84d;box-shadow:0 0 8px #ffb84d}
+#quest{position:fixed;right:18px;top:16px;width:300px;padding:12px 15px;pointer-events:none}
+#quest h2{margin:0 0 5px;font-size:13px;letter-spacing:.22em;color:#ffc978}
+#quest .task{font-size:17px;line-height:1.25;color:#fff3d6}
+#quest .sub{margin-top:5px;font-size:13px;line-height:1.35;color:#e8dcc0}
+#quest .bar{height:8px;margin-top:9px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden}
+#quest .fill{height:100%;background:linear-gradient(90deg,#ff9d3c,#ffe08a);border-radius:5px;transition:width .5s}
+#stats{position:fixed;left:18px;bottom:18px;padding:11px 15px;min-width:248px;pointer-events:none}
+#stats .row{display:flex;gap:14px;font-size:15px;color:#fff3d6}
+#stats .label{font-size:11px;letter-spacing:.18em;color:#ffc978;margin-bottom:3px}
+.meter{height:8px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden;margin:4px 0 8px}
+.meter i{display:block;height:100%;border-radius:5px}
+#staminaFill{background:linear-gradient(90deg,#62d98a,#c6ffb0)}
+#xpFill{background:linear-gradient(90deg,#7ab8ff,#d8b4ff)}
+#minimapWrap{position:fixed;right:18px;bottom:18px;width:196px;height:196px;border-radius:50%;padding:6px}
+#minimap{width:100%;height:100%;border-radius:50%;display:block}
+#mapLabel{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:2px 12px;border-radius:10px;font-size:12px;letter-spacing:.14em;white-space:nowrap}
+#controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 18px;font-size:13.5px;letter-spacing:.04em;color:#ffe9c4;white-space:nowrap;pointer-events:none}
+#controls b{color:#ffc978}
+#prompt{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);padding:9px 20px;font-size:17px;color:#fff3d6;display:none;pointer-events:none}
+#prompt b{display:inline-block;background:#ffb84d;color:#3a2405;border-radius:6px;padding:1px 9px;margin-right:8px}
+#banner{position:fixed;left:50%;top:15%;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity .6s;text-shadow:0 2px 6px #000,0 3px 22px #000,0 0 34px rgba(0,0,0,.85)}
+#banner .small{font-size:15px;letter-spacing:.42em;color:#ffd98f}
+#banner .big{font-size:52px;letter-spacing:.1em;color:#fff3d6}
+#banner .note{font-size:17px;color:#ffe9c4}
+#toast{position:fixed;left:50%;bottom:168px;transform:translateX(-50%);padding:9px 20px;font-size:16px;color:#ffe9c4;display:none;pointer-events:none;white-space:nowrap}
+#dialogue{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);width:560px;max-width:88vw;padding:14px 20px;display:none}
+#dialogue h3{margin:0 0 4px;color:#ffc978;font-size:16px;letter-spacing:.12em}
+#dialogue p{margin:0;font-size:17px;line-height:1.4;color:#fff3d6}
+#dialogue .hint{margin-top:7px;font-size:12px;color:#d8c9a4;letter-spacing:.1em}
+#muteBtn{position:fixed;right:18px;top:196px;width:44px;height:44px;border-radius:50%;font-size:19px;cursor:pointer;color:#ffe9c4}
+#speedo{position:fixed;right:236px;bottom:92px;padding:10px 16px;text-align:center;display:none;pointer-events:none}
+#speedo .num{font-size:32px;color:#ffe2a1;line-height:1}
+#speedo .unit{font-size:11px;letter-spacing:.2em;color:#ffc978}
+#startScreen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(7,14,30,.18),rgba(7,14,30,.55));z-index:5}
+#startCard{width:640px;max-width:92vw;text-align:center;padding:34px 44px 28px}
+#startCard .kicker{letter-spacing:.45em;font-size:13px;color:#ffc978}
+#startCard h1{margin:6px 0 2px;font-size:64px;letter-spacing:.16em;color:#ffe2a1;text-shadow:0 4px 24px rgba(255,150,40,.35)}
+#startCard .tag{font-size:18px;color:#ffe9c4;margin:0 0 16px}
+#startCard .features{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+#startCard .features span{border:1px solid rgba(255,205,120,.5);border-radius:20px;padding:5px 13px;font-size:13.5px;color:#fff3d6;background:rgba(255,180,80,.1)}
+#playBtn{font-family:inherit;font-size:21px;letter-spacing:.14em;padding:13px 46px;border:none;border-radius:30px;background:linear-gradient(180deg,#ffc978,#f08c2e);color:#3a2405;cursor:pointer;box-shadow:0 8px 26px rgba(240,140,46,.45)}
+#playBtn:hover{filter:brightness(1.09)}
+#startCard .keys{margin-top:15px;font-size:13.5px;color:#e8dcc0;line-height:1.7}
+#startCard .keys b{color:#ffc978}
+#mapOverlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.62);z-index:4}
+#mapCard{padding:12px 20px;text-align:center}
+#mapCard h2{margin:0 0 4px;letter-spacing:.3em;color:#ffe2a1;font-size:22px}
+#mapCard p{margin:0 0 10px;font-size:13.5px;color:#e8dcc0}
+#fullmap{border-radius:12px;display:block;width:min(620px,70vh);height:auto}
+.compassPoint{position:absolute;top:6px;width:70px;margin-left:-35px;text-align:center;font-size:15px;letter-spacing:.18em;color:#ffe9c4}
+#pauseCard{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.55);z-index:4}
+#pauseCard .panel{padding:28px 48px;text-align:center}
+#pauseCard h2{margin:0 0 8px;letter-spacing:.3em;color:#ffe2a1}
+#pauseCard p{margin:0;color:#ffe9c4;line-height:1.8}
+</style>
